@@ -158,7 +158,7 @@ From `@coreui/icons-vue` 2.2.2, `<CIcon>` shows an icon to screen readers only w
   <IconAccessibilityExample client:only="vue" />
 </Example>
 
-`<CIconSvg>` renders its svg with `aria-hidden="true"` even when you give it a `title` or `aria-label`, so give the control around a custom icon its own name.
+From 2.2.3, `<CIconSvg>` applies the same rules to the svg you pass in: a `title` becomes its `<title>` and `aria-label`, and an `aria-label`, `aria-labelledby` or `aria-hidden` already on that svg is kept. A `<title>` you write inside the svg yourself does not name it, so pass the text as the `title` prop.
 
 ## Available icons
 
