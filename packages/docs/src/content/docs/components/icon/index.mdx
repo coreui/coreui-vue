@@ -14,6 +14,8 @@ import IconSizingExample from './examples/IconSizingExample.vue'
 import IconSizingExampleRaw from './examples/IconSizingExample.vue?raw'
 import IconCustomSVGIconsExample from './examples/IconCustomSVGIconsExample.vue'
 import IconCustomSVGIconsExampleRaw from './examples/IconCustomSVGIconsExample.vue?raw'
+import IconAccessibilityExample from './examples/IconAccessibilityExample.vue'
+import IconAccessibilityExampleRaw from './examples/IconAccessibilityExample.vue?raw'
 import IconAvailableIconsExample from './examples/IconAvailableIconsExample.vue'
 import IconAvailableIcons2Example from './examples/IconAvailableIcons2Example.vue'
 
@@ -142,6 +144,21 @@ The `<CIconSvg`> component allows you to add custom SVG icons to your applicatio
 <Example code={IconCustomSVGIconsExampleRaw} name="IconCustomSVGIconsExample">
   <IconCustomSVGIconsExample client:only="vue" />
 </Example>
+
+## Accessibility
+
+From `@coreui/icons-vue` 2.2.2, `<CIcon>` shows an icon to screen readers only when the icon has a name:
+
+- Without a `title`, `aria-label` or `aria-labelledby`, the svg gets `aria-hidden="true"`. Use this for an icon next to text that already says what it means, such as the label of a button.
+- With a `title`, the svg is an image named by it. The title renders as the svg's `<title>`, which the browser shows as a tooltip, and as its `aria-label`, so a button whose only content is the icon gets its name from the icon in Safari with VoiceOver as well.
+- `aria-label` or `aria-labelledby` name the icon without a tooltip.
+- An `aria-hidden` you pass always wins.
+
+<Example code={IconAccessibilityExampleRaw} name="IconAccessibilityExample">
+  <IconAccessibilityExample client:only="vue" />
+</Example>
+
+`<CIconSvg>` renders its svg with `aria-hidden="true"` even when you give it a `title` or `aria-label`, so give the control around a custom icon its own name.
 
 ## Available icons
 
