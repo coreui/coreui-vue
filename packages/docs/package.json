@@ -13,17 +13,17 @@
   "dependencies": {
     "@astrojs/mdx": "^7.0.8",
     "@astrojs/vue": "^7.1.6",
-    "@coreui/astro-docs": "0.1.20",
+    "@coreui/astro-docs": "0.1.22",
     "@coreui/chartjs": "^4.2.0",
     "@coreui/coreui": "^5.10.0",
     "@coreui/icons": "^3.1.0",
     "@coreui/internal-links": "^5.2.0",
     "@coreui/utils": "^2.0.2",
     "@popperjs/core": "^2.11.8",
-    "astro": "^7.4.13",
-    "chart.js": "^4.6.1",
+    "astro": "^7.4.14",
+    "chart.js": "^4.6.3",
     "sass": "^1.108.2",
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@coreui/astro-docs-api-generator": "0.2.2",
