@@ -10,7 +10,11 @@ const result = ref('')
 useInputMask(field, {
   mask: dateMask({ format: 'MM/dd/yyyy', min: '1900-01-01' }),
   onValueChange: ({ complete, raw }) => {
-    result.value = complete ? raw : ''
+    if (complete) {
+      result.value = `Raw value: ${raw}`
+    } else {
+      result.value = raw.length === 10 ? 'This date does not exist or is before 1900' : ''
+    }
   },
 })
 </script>
@@ -23,6 +27,7 @@ useInputMask(field, {
     label="Date of birth, MM/DD/YYYY"
     inputmode="decimal"
     autocomplete="bday"
+    aria-describedby="inputMaskDateResult"
   />
-  <div class="mt-2">Raw value: {{ result }}</div>
+  <output id="inputMaskDateResult" class="d-block mt-2">{{ result }}</output>
 </template>
