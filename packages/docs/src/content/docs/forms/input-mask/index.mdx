@@ -1,0 +1,82 @@
+---
+title: "Vue Input Mask"
+name: "Input mask"
+description: "Add an input mask to Vue form fields. Format phone numbers, dates, card numbers and prices as the user types, and read the raw value."
+---
+
+import InputMaskExample from './examples/InputMaskExample.vue'
+import InputMaskExampleRaw from './examples/InputMaskExample.vue?raw'
+import InputMaskCreditCardExample from './examples/InputMaskCreditCardExample.vue'
+import InputMaskCreditCardExampleRaw from './examples/InputMaskCreditCardExample.vue?raw'
+import InputMaskDateExample from './examples/InputMaskDateExample.vue'
+import InputMaskDateExampleRaw from './examples/InputMaskDateExample.vue?raw'
+import InputMaskPriceExample from './examples/InputMaskPriceExample.vue'
+import InputMaskPriceExampleRaw from './examples/InputMaskPriceExample.vue?raw'
+
+An input mask formats the value while the user types and gives you the raw value without the formatting. CoreUI Input Mask is a separate, free package. Its `useInputMask` composable adds a mask to `<CFormInput>`, and the `v-input-mask` directive adds one to a plain `<input>`.
+
+## Installation
+
+```bash tab={"label":"Npm"}
+npm install @coreui/vue-input-mask @coreui/input-mask
+```
+
+```bash tab={"label":"Yarn"}
+yarn add @coreui/vue-input-mask @coreui/input-mask
+```
+
+## Usage
+
+Put a template ref on the field and pass it to `useInputMask` with a pattern. In a pattern, `0` is a digit and every other character here stays as written. `onValueChange` receives the text in the field as `formatted`, the value without the fixed characters as `raw`, and `complete`, which is `true` once the whole pattern is filled.
+
+<Example code={InputMaskExampleRaw} name="InputMaskExample" componentName="Vue Input Mask">
+  <InputMaskExample client:only="vue" />
+</Example>
+
+`useInputMask` finds the field through the `inputRef` that `<CFormInput>` exposes since version 5.12.0. In an older version, wrap `<CFormInput>` in an element and put the template ref on that element.
+
+On a plain `<input>` the directive is enough:
+
+```vue
+<script setup>
+import { vInputMask } from '@coreui/vue-input-mask'
+</script>
+
+<template>
+  <input v-input-mask="'+1 (000) 000-0000'" class="form-control" type="tel" aria-label="Phone number, 10 digits">
+</template>
+```
+
+## Examples
+
+### Credit card
+
+<Example code={InputMaskCreditCardExampleRaw} name="InputMaskCreditCardExample" componentName="Vue Input Mask">
+  <InputMaskCreditCardExample client:only="vue" />
+</Example>
+
+### Date
+
+`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`. Make the mask once, in `<script setup>`, not in the template.
+
+<Example code={InputMaskDateExampleRaw} name="InputMaskDateExample" componentName="Vue Input Mask">
+  <InputMaskDateExample client:only="vue" />
+</Example>
+
+### Price
+
+`numberMask` groups the thousands and adds the currency symbol. The raw value is a plain number in text, such as `1234.5`.
+
+<Example code={InputMaskPriceExampleRaw} name="InputMaskPriceExample" componentName="Vue Input Mask">
+  <InputMaskPriceExample client:only="vue" />
+</Example>
+
+## Full documentation
+
+The [Input Mask documentation for Vue](https://coreui.io/input-mask/vue/docs/) covers every option, including:
+
+- [patterns and your own tokens](https://coreui.io/input-mask/vue/docs/guides/patterns/)
+- [dates and times](https://coreui.io/input-mask/vue/docs/guides/dates/), [numbers and currencies](https://coreui.io/input-mask/vue/docs/guides/numbers/) and [lists of patterns](https://coreui.io/input-mask/vue/docs/guides/lists/)
+- [controlled fields and forms](https://coreui.io/input-mask/vue/docs/guides/forms/)
+- [accessibility](https://coreui.io/input-mask/vue/docs/guides/accessibility/)
+- [the `useInputMask` API](https://coreui.io/input-mask/vue/docs/api/use-input-mask/) and [the `v-input-mask` directive](https://coreui.io/input-mask/vue/docs/api/v-input-mask/)

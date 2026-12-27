@@ -1,4 +1,4 @@
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, ref, toRefs } from 'vue'
 import { CFormControlWrapper } from './CFormControlWrapper'
 
 export const File = typeof window === 'undefined' ? class File extends Object {} : window.File
@@ -113,7 +113,9 @@ const CFormInput = defineComponent({
      */
     'update:modelValue',
   ],
-  setup(props, { attrs, emit, slots }) {
+  setup(props, { attrs, emit, expose, slots }) {
+    const inputRef = ref<HTMLInputElement>()
+
     const handleChange = (event: InputEvent) => {
       const target = event.target as HTMLInputElement
       emit('change', event)
@@ -125,6 +127,8 @@ const CFormInput = defineComponent({
       emit('input', event)
       emit('update:modelValue', target.value)
     }
+
+    expose({ ...toRefs(props), inputRef })
 
     return () =>
       h(
@@ -165,6 +169,7 @@ const CFormInput = defineComponent({
                 onChange: (event: InputEvent) => handleChange(event),
                 onInput: (event: InputEvent) => handleInput(event),
                 readonly: props.readonly,
+                ref: inputRef,
                 type: props.type,
                 ...((props.modelValue || props.modelValue === 0) && { value: props.modelValue }),
               },
