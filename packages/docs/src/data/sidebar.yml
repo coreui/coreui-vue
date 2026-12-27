@@ -50,6 +50,11 @@
       to: /forms/input/
     - title: Input group
       to: /forms/input-group/
+    - title: Input mask
+      to: /forms/input-mask/
+      badge:
+        color: success
+        text: New
     - title: Radio
       to: /forms/radio/
     - title: Range
@@ -133,6 +138,11 @@
       to: /components/popover/
     - title: Progress
       to: /components/progress/
+    - title: Scroll Area
+      to: /components/scroll-area/
+      badge:
+        color: success
+        text: New
     - title: Search Button
       to: /components/search-button/
     - title: Sidebar
