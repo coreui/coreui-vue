@@ -105,6 +105,7 @@ export default typescriptEslint.config(
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
+      'no-undef': 'error',
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
         'error',
